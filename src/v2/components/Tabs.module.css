@@ -1,0 +1,11 @@
+.tabs { position: relative; display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 100%; padding: 6px; border: 1px solid var(--line2); border-radius: 28px; background: rgba(10, 29, 35, 0.85); }
+.pill { position: absolute; top: 0; left: 0; border-radius: 999px; background: var(--accent); transition: translate 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), width 0.35s; }
+.tabs button { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 20px; border: 0; border-radius: 999px; background: none; color: #fff; font: 800 15px var(--sans); cursor: pointer; transition: color 0.25s, background 0.25s; }
+.tabs button:hover { background: rgba(227, 198, 166, 0.12); }
+.tabs button[aria-pressed="true"] { color: var(--ink); background: none; }
+.tabs small { font-size: 12px; opacity: 0.65; }
+/* phones: one tab per row */
+@media (max-width: 639px) {
+  .tabs { display: flex; flex-direction: column; width: 100%; }
+  .tabs button { justify-content: center; width: 100%; }
+}

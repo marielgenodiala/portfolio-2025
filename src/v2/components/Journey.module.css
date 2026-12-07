@@ -1,0 +1,36 @@
+.block { margin-top: 80px; }
+.timeline { padding: 14px; border: 1px solid var(--line2); border-radius: var(--r); background: var(--panel); }
+.years { position: relative; height: 22px; font-size: var(--fs-small); color: var(--muted); }
+.years span { position: absolute; top: 0; padding-left: 6px; border-left: 1px solid var(--line2); }
+.lane { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 100%; padding: 10px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+.label { font-size: var(--fs-small); font-weight: 600; line-height: 1.25; }
+.label small { margin-left: 8px; font-weight: 400; opacity: 0.8; }
+.lane[aria-pressed="true"] { color: #fff; }
+.track { position: relative; display: block; height: 16px; border-radius: 999px; background: var(--bg); }
+.track i { position: absolute; top: 2px; bottom: 2px; min-width: 12px; border-radius: 999px; background: var(--slate); transform-origin: left; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s; }
+:global(.reveal:not(.in)) .track i { transform: scaleX(0); }
+@media (hover: hover) {
+  .lane:hover { color: #fff; }
+  .lane:hover .track i { background: var(--accent); }
+}
+.lane[aria-pressed="true"] .track i { background: var(--accent); }
+.track i.current::after { content: ""; position: absolute; top: 50%; right: 2px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--accent); }
+.stage { margin-top: 16px; perspective: 1400px; }
+.card { padding: clamp(20px, 3vw, 36px); border-radius: var(--r); background: var(--raise); animation: flip 0.65s cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: top center; }
+@keyframes flip { from { opacity: 0; transform: rotateX(-24deg) translateY(20px); } }
+.card[hidden] { display: none; }
+.card header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.card header img, .card header > span { flex: none; width: 56px; height: 56px; border-radius: var(--r); background: #fff; object-fit: contain; }
+.card header > span { display: grid; place-items: center; color: var(--slate); font-size: 24px; font-weight: 700; }
+.card h4 { margin: 0; color: #fff; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.15; }
+.card header p { margin: 2px 0 0; color: var(--text); font-size: var(--fs-small); }
+.card ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: d; }
+.card li { padding: 14px 16px; border-radius: var(--r); background: rgba(5, 14, 18, 0.4); color: var(--paper); font-size: 15px; line-height: 1.45; counter-increment: d; animation: rise 0.5s backwards; }
+.card li::before { content: "0" counter(d); display: block; margin-bottom: 4px; color: var(--accent); font-size: var(--fs-small); font-weight: 700; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media (min-width: 760px) {
+  .timeline { padding: 20px 24px; }
+  .years { margin-left: 336px; }
+  .lane { grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .label small { display: block; margin: 0; }
+}

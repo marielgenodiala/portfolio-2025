@@ -1,0 +1,18 @@
+.win { min-width: 0; overflow: hidden; border: 1px solid var(--line2); border-radius: var(--r); background: var(--bg); }
+.bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line2); }
+.bar span { margin-left: 8px; font-size: var(--fs-small); color: var(--muted); }
+.body { padding: 16px; }
+.body h4 { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 12px; font-size: var(--fs-small); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.mini { padding: 8px 14px; border: 0; border-radius: 999px; background: var(--slate); color: #fff; font: 600 15px var(--sans); cursor: pointer; }
+.mini:disabled { opacity: 0.4; cursor: default; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); color: #fff; font-size: 15px; }
+.chip { min-width: 90px; padding: 7px 14px; border: 0; border-radius: 999px; background: rgba(186, 135, 89, 0.2); color: var(--accent); font: 600 15px var(--sans); cursor: pointer; }
+.rented { background: var(--slate); color: #fff; }
+.total { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line2); color: #fff; font-weight: 600; }
+.status { color: var(--accent); text-transform: none; letter-spacing: 0.04em; }
+.scroll { overflow-x: auto; }
+.scroll table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.scroll th { padding: 6px; border-bottom: 1px solid var(--line2); text-align: left; font-size: var(--fs-small); text-transform: uppercase; color: var(--muted); }
+.scroll td { padding: 9px 6px; border-bottom: 1px solid var(--line); color: #fff; white-space: pre; }
+.dirty td { background: rgba(250, 170, 70, 0.12); }

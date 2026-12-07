@@ -1,0 +1,75 @@
+/* Scoped to the redesign. Overrides the scroll lock in app/globals.css. */
+html:has(.v2) { overflow-x: clip; overflow-y: auto; height: auto; background: #050e12; }
+body:has(.v2) { overflow: visible; overflow-x: clip; height: auto; position: static; background: #050e12 !important; color: #e4dccd !important; }
+
+.v2 {
+  /* deep-space teal carries the layout; caramel, tan and cream are accents only */
+  --navy: #102f38; --slate: #1a4c59; --sky: #ba8759; --accent: #e3c6a6;
+  --bg: #050e12; --panel: #0a1d23; --raise: #102f38; --line: #17404b; --line2: #2a5c68;
+  --paper: #fcefdc; --ink: #050e12;
+  --text: #e4dccd; --muted: #93aaae;
+  /* one type scale and spacing scale for every section */
+  --fs-display: clamp(56px, 8.4vw, 128px);
+  --fs-title: clamp(42px, 7vw, 104px);
+  --fs-h3: clamp(26px, 2.8vw, 36px);
+  --fs-lead: clamp(18px, 1.5vw, 21px);
+  --fs-small: 14px;
+  --r: 16px;
+  --gap: 18px;
+  --pad: clamp(22px, 2.6vw, 34px);
+  --space: 80px;
+  --sans: var(--font-sans2), system-ui, sans-serif;
+  --display: var(--font-display), var(--font-sans2), system-ui, sans-serif;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+.v2 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.v2 :is(h1, h2, h3, h4) { font-family: var(--display); font-weight: 800 !important; }
+.v2 em { font-style: normal; color: var(--accent); }
+.v2 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+.v2 .section { position: relative; z-index: 1; padding: var(--space) 0; overflow: clip; background: rgba(4, 12, 15, 0.42); }
+.v2 .lab { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: var(--fs-small); font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.v2 .lab b { color: var(--accent); }
+.v2 .title { margin: 0 0 40px; font-size: var(--fs-title); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; color: #fff; text-wrap: balance; }
+.v2 .subtitle { margin: 0 0 32px; font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; color: #fff; }
+.v2 .pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 11px 24px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--ink); font: 800 15px var(--sans); text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.v2 .pill:hover { background: var(--paper); border-color: var(--paper); }
+.v2 .pill.line { background: transparent; color: #fff; border-color: var(--line2); }
+.v2 .pill.line:hover { background: var(--slate); color: #fff; border-color: var(--slate); }
+.v2 .pill:disabled { opacity: 0.6; cursor: wait; }
+.v2 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.v2 .tags li { padding: 4px 13px; border: 1px solid var(--line2); border-radius: 999px; font-size: var(--fs-small); font-weight: 500; color: var(--paper); }
+
+.v2 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* layered section backdrops: giant outlined word + dot field */
+.v2 .section[data-word]::before { content: attr(data-word); position: absolute; top: 24px; left: 0; z-index: -1; font-family: var(--display); font-size: clamp(110px, 21vw, 330px); font-weight: 800; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px rgba(186, 135, 89, 0.22); pointer-events: none; }
+.v2 .section[data-word]::after { content: ""; position: absolute; top: 0; right: 0; z-index: -1; width: 46%; height: 520px; background-image: radial-gradient(rgba(227, 198, 166, 0.28) 1.5px, transparent 1.5px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); pointer-events: none; }
+@supports (animation-timeline: view()) {
+  .v2 .section[data-word]::before { animation: v2-slide linear both; animation-timeline: view(); }
+}
+@keyframes v2-slide { from { transform: translateX(18%); } to { transform: translateX(-28%); } }
+.v2 #about, .v2 #stack, .v2 #words { background: radial-gradient(60% 40% at 85% 12%, rgba(26, 76, 89, 0.4), transparent 70%), radial-gradient(50% 35% at 5% 80%, rgba(186, 135, 89, 0.1), transparent 70%), rgba(4, 12, 15, 0.42); }
+
+/* skeleton: blocks shimmer in the shape of the content before it appears */
+.v2 .reveal:not(.in) * { color: transparent !important; border-color: transparent !important; box-shadow: none !important; -webkit-text-stroke-color: transparent !important; pointer-events: none; }
+.v2 .reveal:not(.in) :is(h1, h2, h3, h4, p, li, dt, dd, small, b, a, button, label, figure, figcaption, article, pre, [data-skeleton]) {
+  background: linear-gradient(100deg, #12353f 30%, #2f6a78 50%, #12353f 70%) 0 0 / 250% 100% !important;
+  border-radius: 10px;
+  animation: v2-shimmer 0.9s linear infinite !important;
+}
+.v2 .reveal:not(.in) :is(img, svg, canvas, input, textarea, i) { opacity: 0 !important; }
+.v2 .reveal.in { animation: v2-settle 0.3s ease-out; }
+@keyframes v2-shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@keyframes v2-settle { from { opacity: 0.2; } }
+
+@media (min-width: 860px) {
+  .v2 { font-size: 18px; --space: 112px; }
+  .v2 .wrap { padding: 0 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2 *, .v2 *::before, .v2 *::after { animation: none !important; transition: none !important; }
+}
