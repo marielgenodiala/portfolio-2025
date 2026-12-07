@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
-import Header from "@/components/Header";
-import FloatingElements from "@/components/FloatingElements";
 import { Poppins } from "next/font/google";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.marielgenodiala.com";
@@ -17,8 +15,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Mariel Genodiala - Software Engineer",
-  description: "Software engineer and technical lead building scalable web applications with Next.js, React, TypeScript, NestJS, and .NET/C#. Turning ideas into reliable, polished digital products.",
-  keywords: ["software engineer", "technical lead", "full-stack developer", "web developer", "Next.js", "React", "TypeScript", "NestJS", ".NET", "C#", "Azure", "portfolio", "Mariel Genodiala"],
+  description: "Software engineer and technical lead building scalable web applications with Next.js, React, TypeScript, NestJS, Java, and .NET/C#. Turning ideas into reliable, polished digital products.",
+  keywords: ["software engineer", "technical lead", "full-stack developer", "web developer", "Next.js", "React", "TypeScript", "NestJS", "Java", ".NET", "C#", "Azure", "portfolio", "Mariel Genodiala"],
   authors: [{ name: "Mariel Genodiala" }],
   creator: "Mariel Genodiala",
   publisher: "Mariel Genodiala",
@@ -31,7 +29,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Mariel Genodiala - Software Engineer",
     title: "Mariel Genodiala - Software Engineer",
-    description: "Software engineer and technical lead building scalable web applications with Next.js, React, TypeScript, NestJS, and .NET/C#. Turning ideas into reliable, polished digital products.",
+    description: "Software engineer and technical lead building scalable web applications with Next.js, React, TypeScript, NestJS, Java, and .NET/C#. Turning ideas into reliable, polished digital products.",
     images: [
       {
         url: "/seo_image.png",
@@ -44,7 +42,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Mariel Genodiala - Software Engineer",
-    description: "Software engineer and technical lead specializing in Next.js, React, TypeScript, NestJS, and .NET/C#.",
+    description: "Software engineer and technical lead specializing in Next.js, React, TypeScript, NestJS, Java, and .NET/C#.",
     images: ["/seo_image.png"],
     creator: "@marielgenodiala",
   },
@@ -83,7 +81,7 @@ export default function RootLayout({
     "@type": "Person",
     name: "Mariel Genodiala",
     jobTitle: "Software Engineer",
-    description: "Software engineer and technical lead specializing in Next.js, React, TypeScript, NestJS, and .NET/C#.",
+    description: "Software engineer and technical lead specializing in Next.js, React, TypeScript, NestJS, Java, and .NET/C#.",
     url: siteUrl,
     image: `${siteUrl}/seo_image.png`,
     sameAs: [
@@ -120,9 +118,7 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        <Header />
         <main>{children}</main>
-        <FloatingElements />
       </body>
     </html>
   );

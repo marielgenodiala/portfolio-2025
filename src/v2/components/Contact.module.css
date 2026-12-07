@@ -1,0 +1,17 @@
+.contact.contact { background: rgba(16, 47, 56, 0.9); }
+.mail { color: #fff; font-size: clamp(19px, 5vw, 62px); line-height: 1.1; letter-spacing: -0.04em; font-family: var(--display); font-weight: 800; overflow-wrap: anywhere; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; max-width: 760px; margin-top: 44px; }
+.form label { font-size: var(--fs-small); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.form input, .form textarea { display: block; width: 100%; padding: 8px 0 12px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.3); border-radius: 0; background: transparent; color: #fff; font: 400 18px var(--sans); text-transform: none; letter-spacing: 0; resize: vertical; }
+.form input:focus, .form textarea:focus { outline: 0; border-color: #fff; }
+.form p { min-height: 1.5em; margin: 12px 0 0; font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 44px; font-size: var(--fs-small); letter-spacing: 0.1em; text-transform: uppercase; }
+.links a { padding: 6px 0; color: var(--text); }
+.footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 26px 22px calc(30px + env(safe-area-inset-bottom)); background: var(--bg); font-size: var(--fs-small); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+@media (min-width: 700px) {
+  .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .full { grid-column: 1 / -1; }
+}
+@media (min-width: 860px) {
+  .footer { padding-left: 44px; padding-right: 44px; }
+}
