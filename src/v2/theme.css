@@ -45,7 +45,8 @@ body:has(.v2) { overflow: visible; overflow-x: clip; height: auto; position: sta
 
 .v2 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.v2 #about, .v2 #stack, .v2 #words { background: rgba(4, 12, 15, 0.5); }
+.v2 #about, .v2 #stack, .v2 #words { background: radial-gradient(50% 35% at 5% 80%, rgba(186, 135, 89, 0.1), transparent 70%), rgba(4, 12, 15, 0.42); }
+.v2 #work, .v2 #services { background: radial-gradient(45% 30% at 4% 70%, rgba(186, 135, 89, 0.09), transparent 70%); }
 
 /* skeleton: blocks shimmer in the shape of the content before it appears */
 .v2 .reveal:not(.in) * { color: transparent !important; border-color: transparent !important; box-shadow: none !important; -webkit-text-stroke-color: transparent !important; pointer-events: none; }
