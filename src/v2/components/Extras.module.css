@@ -1,6 +1,6 @@
 .extras { margin-top: 64px; }
 .doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
-.door { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; overflow: hidden; padding: var(--pad); border: 1px solid var(--line2); border-radius: 22px; background: radial-gradient(70% 90% at 100% 0%, rgba(186, 135, 89, 0.18), transparent 70%), var(--panel); color: #fff; font: inherit; text-align: left; cursor: pointer; transition: translate 0.3s, border-color 0.3s; }
+.door { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; overflow: hidden; padding: var(--pad); border: 1px solid var(--line2); border-radius: 22px; background: var(--panel); color: #fff; font: inherit; text-align: left; cursor: pointer; transition: translate 0.3s, border-color 0.3s; }
 .door:hover { translate: 0 -4px; border-color: var(--sky); }
 .door b { font: 800 var(--fs-h3) / 1.15 var(--display); }
 .door small { color: var(--muted); font-size: var(--fs-small); }

@@ -2,8 +2,8 @@
 .description { min-height: 3.2em; margin: 16px 0 0; color: var(--muted); }
 .scene { --cw: 150px; position: relative; height: calc(var(--cw) * 1.75); overflow: hidden; perspective: 1100px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .scene:active { cursor: grabbing; }
-.ring { position: absolute; top: 50%; left: 50%; width: var(--cw); height: calc(var(--cw) * 1.35); margin: calc(var(--cw) * -0.675) 0 0 calc(var(--cw) / -2); transform-style: preserve-3d; transform: translateZ(calc(var(--cw) * -2.25)) rotateY(var(--angle, 0deg)); }
-.ring button { position: absolute; inset: 0; padding: 0; overflow: hidden; border: 1px solid var(--line2); border-radius: var(--r); background: var(--panel); transform: rotateY(var(--a)) translateZ(calc(var(--cw) * 2.25)); cursor: pointer; }
+.ring { position: absolute; top: 50%; left: 50%; width: var(--cw); height: calc(var(--cw) * 1.35); margin: calc(var(--cw) * -0.675) 0 0 calc(var(--cw) / -2); transform-style: preserve-3d; transform: translateZ(calc(var(--cw) * -2.6)) rotateY(var(--angle, 0deg)); }
+.ring button { position: absolute; inset: 0; padding: 0; overflow: hidden; border: 1px solid var(--line2); border-radius: var(--r); background: var(--panel); transform: rotateY(var(--a)) translateZ(calc(var(--cw) * 2.6)); cursor: pointer; }
 .ring img { object-fit: cover; }
 .controls { display: flex; justify-content: center; align-items: center; gap: 14px; font-size: var(--fs-small); color: var(--muted); }
 .controls button { width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 50%; background: none; color: #fff; cursor: pointer; }

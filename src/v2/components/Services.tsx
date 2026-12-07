@@ -32,7 +32,7 @@ export default function Services({ picked, onToggle, onStart }: Props) {
   };
 
   return (
-    <section id="services" className="section" data-word="Services">
+    <section id="services" className="section">
       <div className="wrap">
         <SectionHeading no="05" label="Services" title="What do you" accent="need?" />
         <Reveal>

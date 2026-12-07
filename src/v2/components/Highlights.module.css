@@ -2,10 +2,9 @@
 .sticky { position: sticky; top: 0; display: flex; align-items: flex-end; height: 100svh; overflow: hidden; padding: 0 22px 70px; background: linear-gradient(180deg, transparent 45%, rgba(5, 14, 18, 0.9)); }
 .caption { max-width: 640px; animation: in 0.5s ease-out; }
 @keyframes in { from { opacity: 0; transform: translateY(14px); } }
-.count { margin-bottom: 8px; color: transparent; -webkit-text-stroke: 1px var(--accent); font-size: clamp(44px, 7vw, 84px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
+.count { margin-bottom: 8px; color: var(--accent); font-size: clamp(44px, 7vw, 84px); font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
 .caption h3 { margin: 0 0 8px; color: #fff; font-size: clamp(26px, 4.4vw, 50px); line-height: 1.05; letter-spacing: -0.035em; }
 .caption p { max-width: 30em; margin: 0; }
-.hint { position: absolute; top: 84px; right: 22px; font-size: var(--fs-small); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .bar { position: absolute; left: 22px; right: 22px; bottom: 34px; height: 2px; background: var(--line); }
 .bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
 .flat ul { display: grid; gap: 14px; list-style: none; }
@@ -15,5 +14,4 @@
 @media (min-width: 860px) {
   .sticky { padding: 0 44px 84px; }
   .bar { left: 44px; right: 44px; }
-  .hint { right: 44px; }
 }

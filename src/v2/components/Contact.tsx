@@ -48,7 +48,7 @@ export default function Contact({ draft, onDraft }: { draft: Draft; onDraft: (d:
 
   return (
     <>
-      <section id="contact" className={`section ${styles.contact}`} data-word="Hello">
+      <section id="contact" className={`section ${styles.contact}`}>
         <div className="wrap">
           <Reveal>
             <p className="lab"><b>07</b> Contact</p>

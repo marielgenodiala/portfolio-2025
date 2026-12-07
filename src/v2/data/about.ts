@@ -10,8 +10,8 @@ export const about = {
     ["Role", "Software Engineer, Technical Lead, Chief Technology Officer"],
     ["Works with", "Clients, designers, development teams"],
     ["Core stack", "Next.js · React · TypeScript · NestJS · Java · .NET"],
-    ["Community", "JavaScript Cebu, event volunteer"],
-    ["Off duty", "Badminton, photography, exploring"],
+    ["Community", "JavaScript Cebu, event volunteer, event speaker"],
+    ["Education", "BS in Information Technology, Cum Laude, Cebu Institute of Technology – University"],
   ],
 };
 
@@ -131,7 +131,7 @@ export const activities = [
   {
     title: "Community Volunteering",
     description: "Actively participate in tech community events and volunteer work",
-    images: photos("volunteer1", "volunteer2", "volunteer3"),
+    images: photos("volunteer1", "volunteer2", "volunteer3", "speaker1", "speaker2"),
   },
   {
     title: "Travel & Photography",

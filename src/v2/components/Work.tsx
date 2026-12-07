@@ -20,7 +20,7 @@ export default function Work() {
   const [design, setDesign] = useState<number | null>(null);
 
   return (
-    <section id="work" className="section" data-word="Work">
+    <section id="work" className="section">
       <div className="wrap">
         <SectionHeading no="02" label="Selected work" title="Products I've" accent="built" />
         <div className={styles.tabs}>

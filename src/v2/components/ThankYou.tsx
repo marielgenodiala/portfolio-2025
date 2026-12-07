@@ -26,15 +26,12 @@ export default function ThankYou() {
       {!noWebGL && <Background3D reduced={reduced} onUnsupported={onUnsupported} />}
       <CursorGlitter />
       <main className={styles.page}>
-        <span className={styles.ghost} aria-hidden="true">Thanks</span>
         <Link href="/" className={styles.logo} aria-label="Back to home">
           <Image src="/images/mg-logo.png" alt="MG Logo" width={110} height={110} priority />
         </Link>
 
         <div className={styles.content}>
           <div className={styles.planet} aria-hidden="true">
-            <i />
-            <i />
             <MdCheck />
           </div>
           <p className={styles.kicker}>Message sent</p>

@@ -116,7 +116,7 @@ export default function SkillGlobe() {
   const inFilter = skills.filter((s) => s.category === filter);
 
   return (
-    <section id="stack" className="section" data-word="Stack">
+    <section id="stack" className="section">
       <div className="wrap">
         <SectionHeading no="04" label="Stack" title="What I" accent="build with" />
         <Reveal>
@@ -171,9 +171,9 @@ export default function SkillGlobe() {
                 </>
               ) : (
                 <>
-                  <small>{filter ?? "Explore"}</small>
-                  <h3>{filter ? `${inFilter.length} in ${filter.toLowerCase()}` : "Spin the globe"}</h3>
-                  <p>{filter ? inFilter.map((s) => s.name).join(" · ") : "Drag to rotate. Select a skill to see where I've used it."}</p>
+                  <small>{filter ?? "Stack"}</small>
+                  <h3>{filter ? `${inFilter.length} in ${filter.toLowerCase()}` : "All skills"}</h3>
+                  <p>{filter ? inFilter.map((s) => s.name).join(" · ") : "Select a skill to see where I've used it."}</p>
                 </>
               )}
             </div>

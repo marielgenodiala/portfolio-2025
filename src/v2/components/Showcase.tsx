@@ -11,8 +11,6 @@ function Art({ image, title }: { image: string; title: string }) {
   return (
     <div ref={ref} className={styles.art}>
       <div className={styles.orbit} data-skeleton>
-        <i />
-        <i />
         <Image src={image} alt={`${title} illustration`} width={190} height={190} />
       </div>
     </div>

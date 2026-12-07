@@ -6,7 +6,7 @@ import styles from "./Demos.module.css";
 function Window({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.win}>
-      <div className={styles.bar}><i /><i /><i /><span>Interactive preview · sample data</span></div>
+      <div className={styles.bar}><i /><i /><i /><span>Sample data</span></div>
       <div className={styles.body}>{children}</div>
     </div>
   );

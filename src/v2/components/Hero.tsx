@@ -15,7 +15,6 @@ export default function Hero() {
   );
   return (
     <section id="top" className={styles.hero}>
-      <span className={styles.ghost} aria-hidden="true">{hero.name.replace(".", "")}</span>
       <Reveal className={styles.fill}>
       <div className={`wrap ${styles.grid}`}>
         <div>

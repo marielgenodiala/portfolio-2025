@@ -3,15 +3,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
-import { MdCode, MdGroups, MdPeopleAlt, MdSportsTennis, MdWork } from "react-icons/md";
-import { about, activities } from "../data/about";
-import { site, socials } from "../data/site";
-import { useReducedMotion, useTilt } from "../hooks";
+import { about } from "../data/about";
+import { socials } from "../data/site";
+import { useReducedMotion } from "../hooks";
 import Extras from "./Extras";
 import Reveal from "./Reveal";
 import styles from "./About.module.css";
-
-const icons = [MdWork, MdPeopleAlt, MdCode, MdGroups, MdSportsTennis];
 
 /** Words light up as the statement scrolls into view. */
 function LitStatement() {
@@ -42,57 +39,38 @@ function LitStatement() {
   );
 }
 
-const spotlight = (e: React.PointerEvent<HTMLElement>) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-};
-
 export default function About() {
-  const tilt = useTilt<HTMLDivElement>(9);
   return (
-    <section id="about" className="section" data-word="About">
+    <section id="about" className="section">
       <div className="wrap">
         <Reveal>
           <p className="lab"><b>01</b> About</p>
           <h2 className="title">About <em>me</em></h2>
           <LitStatement />
         </Reveal>
-        <div className={styles.bento}>
+        <div className={styles.about}>
           <Reveal className={styles.photoCell}>
-            <div ref={tilt} className={styles.stage}>
-              <div className={styles.portrait}>
-                <Image src={about.photo} alt="About Mariel" fill sizes="(min-width: 860px) 420px, 90vw" />
-                <span className={styles.motto}>{site.motto}</span>
-              </div>
-              {activities.map((a) => (
-                <span key={a.title} className={styles.snap} aria-hidden="true">
-                  <Image src={a.images[0]} alt="" fill sizes="140px" />
-                </span>
-              ))}
+            <div className={styles.portrait}>
+              <Image src={about.photo} alt="About Mariel" fill sizes="(min-width: 900px) 420px, 90vw" />
             </div>
           </Reveal>
-          <Reveal className={styles.storyCell}>
-            <div className={`${styles.tile} ${styles.story}`} onPointerMove={spotlight}>
+          <Reveal>
+            <div className={styles.story}>
               {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
               <div className={styles.social}>
                 <a href={socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebook /></a>
                 <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
               </div>
             </div>
-          </Reveal>
-          {about.facts.map(([term, value], i) => {
-            const Icon = icons[i % icons.length];
-            return (
-              <Reveal key={term} delay={i * 80} className={styles[`fact${i}`]}>
-                <div className={styles.tile} onPointerMove={spotlight}>
-                  <Icon aria-hidden="true" />
-                  <small>{term}</small>
-                  <b>{value}</b>
+            <dl className={styles.facts}>
+              {about.facts.map(([term, value]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{value}</dd>
                 </div>
-              </Reveal>
-            );
-          })}
+              ))}
+            </dl>
+          </Reveal>
         </div>
         <Extras />
       </div>

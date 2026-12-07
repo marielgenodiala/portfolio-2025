@@ -111,7 +111,7 @@ export default function Gallery() {
       </div>
       <div className={styles.controls}>
         <button type="button" onClick={() => show((front - 1 + photos.length) % photos.length)} aria-label="Previous photo">←</button>
-        <span>Drag to spin · {front + 1} / {photos.length}</span>
+        <span>{front + 1} / {photos.length}</span>
         <button type="button" onClick={() => show((front + 1) % photos.length)} aria-label="Next photo">→</button>
       </div>
       {open !== null && <Lightbox images={images} index={open} label={photos[open].title} onIndex={setOpen} onClose={() => setOpen(null)} />}

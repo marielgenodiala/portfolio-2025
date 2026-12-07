@@ -40,7 +40,6 @@ export default function Highlights({ flat }: { flat: boolean }) {
             <p>{highlights[index].text}</p>
           </div>
           </Reveal>
-          <span className={styles.hint}>Scroll to fly through</span>
           <div className={styles.bar}><i style={{ transform: `scaleX(${progress})` }} /></div>
         </div>
       )}

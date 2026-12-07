@@ -65,7 +65,6 @@ export default function Nav() {
         <button type="button" className={styles.close} onClick={() => setOpen(false)} aria-label="Close navigation menu">
           <IoClose aria-hidden="true" />
         </button>
-        <span className={styles.ghost} aria-hidden="true">Menu</span>
         <nav className={styles.panel} aria-label="Main">
           <ul>
             {links.map((l, i) => (

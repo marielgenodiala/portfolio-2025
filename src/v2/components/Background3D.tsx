@@ -71,7 +71,7 @@ export default function Background3D({ reduced, onUnsupported }: { reduced: bool
 
     // particles: one repeating block that follows the camera
     const DEPTH = 90;
-    const count = window.innerWidth < 700 ? 1100 : 2600;
+    const count = window.innerWidth < 700 ? 450 : 1000;
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     const palette = [new THREE.Color(0xe3c6a6), new THREE.Color(0xfcefdc), new THREE.Color(0xba8759), new THREE.Color(0x5f97a3)];
@@ -93,24 +93,11 @@ export default function Background3D({ reduced, onUnsupported }: { reduced: bool
     pen.fillStyle = fade;
     pen.fillRect(0, 0, 32, 32);
     const star = new THREE.CanvasTexture(sprite);
-    const dots = new THREE.PointsMaterial({ map: star, size: 0.13, vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false });
+    const dots = new THREE.PointsMaterial({ map: star, size: 0.1, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false });
     const fields = [new THREE.Points(geo, dots), new THREE.Points(geo, dots)];
     scene.add(...fields);
 
-    // core behind the hero photo
-    const core = new THREE.Group();
-    scene.add(core);
-    core.visible = !!document.getElementById("hero-photo");
-    const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), new THREE.MeshBasicMaterial({ color: 0xba8759, wireframe: true, transparent: true, opacity: 0.45 }));
-    core.add(ico);
-    const rings = [0xfcefdc, 0xe3c6a6, 0xba8759].map((color, i) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05 + i * 0.25, 0.005 + i * 0.001, 8, 160), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.45 }));
-      ring.rotation.set(rand(0, 3), rand(0, 3), 0);
-      core.add(ring);
-      return ring;
-    });
-
-    // pages without the highlights section (thank-you) show only stars and rings
+    // pages without the highlights section (thank-you) show only stars
     const panels = (document.getElementById("fly") ? highlights : []).map(() => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 4), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, fog: false }));
       m.visible = false;
@@ -144,14 +131,6 @@ export default function Background3D({ reduced, onUnsupported }: { reduced: bool
         m.scale.setScalar(scale);
         m.position.set(m.userData.x, m.userData.y, m.userData.z);
       });
-      const photo = document.getElementById("hero-photo")?.getBoundingClientRect();
-      if (photo) {
-        const hh = 8 * TH;
-        const cx = photo.left + photo.width / 2;
-        const cy = photo.top + window.scrollY + photo.height / 2;
-        core.position.set(((cx / w) * 2 - 1) * hh * cam.aspect, (-(cy / h) * 2 + 1) * hh, 0);
-        core.scale.setScalar(Math.max(0.5, photo.width * ((2 * hh) / h) * 0.4));
-      }
     };
     layout();
     // accordions and tabs change the page height, which moves the highlight section
@@ -173,11 +152,8 @@ export default function Background3D({ reduced, onUnsupported }: { reduced: bool
     };
     let sy = window.scrollY;
     let frame = 0;
-    let last = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
       const t = now / 1000;
       sy += (window.scrollY - sy) * (reduced ? 1 : 0.1);
       mouse.x += (mouse.tx - mouse.x) * 0.05;
@@ -188,15 +164,6 @@ export default function Background3D({ reduced, onUnsupported }: { reduced: bool
       const base = Math.floor(cz / DEPTH) * DEPTH;
       fields[0].position.z = base + DEPTH;
       fields[1].position.z = base;
-      if (!reduced) {
-        ico.rotation.x += dt * 0.25;
-        ico.rotation.y += dt * 0.35;
-        rings.forEach((r, i) => {
-          r.rotation.z += dt * (0.25 + i * 0.15);
-          r.rotation.x += dt * 0.08;
-        });
-      }
-      core.rotation.set(-mouse.y * 0.35, mouse.x * 0.5, 0);
       panels.forEach((m, i) => {
         const d = cz - m.userData.z;
         const a = reduced || !m.material.map ? 0 : smooth(26, 14, d) * smooth(1.2, 4, d);

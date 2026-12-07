@@ -1,7 +1,7 @@
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
 .globe { position: relative; justify-self: center; width: min(100%, 580px); aspect-ratio: 1; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .globe:active { cursor: grabbing; }
-.globe::before { content: ""; position: absolute; inset: 10%; border: 1px solid var(--line2); border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(186, 135, 89, 0.18), transparent 65%);  }
+.globe::before { content: ""; position: absolute; inset: 10%; border: 1px solid var(--line2); border-radius: 50%; }
 .skill { display: flex; align-items: center; gap: 8px; padding: 7px 13px 7px 9px; border: 1px solid var(--line2); border-radius: 999px; background: var(--panel); color: #fff; font: 600 15px var(--sans); white-space: nowrap; cursor: pointer; }
 .skill img { width: 26px; height: 26px; padding: 2px; border-radius: 50%; background: #fff; object-fit: contain; }
 .skill:not(:has(img)) { padding: 12px 15px; }
