@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: "Software engineer and technical lead building scalable web applications with Next.js, React, TypeScript, NestJS, Java, and .NET/C#. Turning ideas into reliable, polished digital products.",
     images: [
       {
-        url: "/seo_image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Mariel Genodiala - Software Engineer",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mariel Genodiala - Software Engineer",
     description: "Software engineer and technical lead specializing in Next.js, React, TypeScript, NestJS, Java, and .NET/C#.",
-    images: ["/seo_image.png"],
+    images: ["/og-image.png"],
     creator: "@marielgenodiala",
   },
   icons: {
@@ -83,7 +83,7 @@ export default function RootLayout({
     jobTitle: "Software Engineer",
     description: "Software engineer and technical lead specializing in Next.js, React, TypeScript, NestJS, Java, and .NET/C#.",
     url: siteUrl,
-    image: `${siteUrl}/seo_image.png`,
+    image: `${siteUrl}/og-image.png`,
     sameAs: [
       "https://www.linkedin.com/in/mariel-genodiala-059237231/",
       "https://github.com/marielgenodiala",
